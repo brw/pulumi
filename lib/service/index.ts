@@ -312,7 +312,11 @@ class ContainerService extends ComponentResource {
     );
   }
 
-  static async remoteRun(args: local.RunArgs, opts?: InvokeOptions): Promise<local.RunResult> {
+  static remoteCommand(
+    name: string,
+    args: local.CommandArgs,
+    opts?: CustomResourceOptions,
+  ): local.Command {
     const newArgs = {
       ...args,
       interpreter: [
@@ -320,11 +324,9 @@ class ContainerService extends ComponentResource {
         `-p ${defaultConnection.port}`,
         `${defaultConnection.user}@${defaultConnection.host}`,
       ],
-    } satisfies local.RunArgs;
+    } satisfies local.CommandArgs;
 
-    return local.run(newArgs, {
-      ...opts,
-    });
+    return new local.Command(name, newArgs, opts);
   }
 }
 

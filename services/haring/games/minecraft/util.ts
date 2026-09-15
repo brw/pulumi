@@ -4,8 +4,8 @@ export async function mcHasOnlinePlayers(container: string) {
   let listPlayersCmd;
 
   try {
-    listPlayersCmd = await ContainerService.remoteRun({
-      command: `docker exec ${container} rcon-cli list`,
+    listPlayersCmd = await ContainerService.remoteCommand("mc-list-players", {
+      create: `docker exec ${container} rcon-cli list`,
     });
   } catch (e) {
     // console.log(e instanceof Error ? e.message : "Unknown error");
