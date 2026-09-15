@@ -122,12 +122,6 @@ export const traefikService = new ContainerService(
       "traefik.http.middlewares.bsky-user-redirect.redirectregex.replacement":
         "https://bsky.app/profile/${1}${2}",
 
-      "traefik.http.middlewares.vod.plugin.staticresponse.statuscode": "200",
-      "traefik.http.middlewares.vod.plugin.staticresponse.body": "poggers",
-      "traefik.http.routers.vod.rule": "Host(`vod.watch`)",
-      "traefik.http.routers.vod.entrypoints": "https",
-      "traefik.http.routers.vod.middlewares": "cloudflare,vod",
-
       "traefik.http.middlewares.relay.headers.customrequestheaders.Origin": "",
 
       "traefik.http.routers.metrics.service": "prometheus@internal",
