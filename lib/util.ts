@@ -1,6 +1,5 @@
 import assert from "assert";
 
-import type { Input, Output } from "@pulumi/pulumi";
 import { $ } from "bun";
 import ky from "ky";
 import z from "zod";

@@ -4,3 +4,4 @@ node_modules/
 .env
 *.trace
 traefik-secrets.ts
+tmp/
