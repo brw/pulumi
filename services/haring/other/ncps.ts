@@ -2,8 +2,8 @@ import { ContainerService } from "~lib/service";
 import { confMount } from "~lib/service/mounts";
 
 export const ncpsMigrateDbService = new ContainerService("ncps-migratedb", {
-  image: "ghcr.io/kalbasit/ncps:sha-ed423d6",
-  mounts: [confMount("ncps", "/storage"), confMount("ncps/var/ncps/db", "/storage/var/ncps/db")],
+  image: "ghcr.io/kalbasit/ncps:main",
+  mounts: [confMount("ncps", "/storage")],
   command: [
     "/bin/ncps",
     "migrate",
@@ -11,6 +11,7 @@ export const ncpsMigrateDbService = new ContainerService("ncps-migratedb", {
     "--cache-database-url=sqlite:/storage/var/ncps/db/db.sqlite",
   ],
   restart: "no",
+  mustRun: false,
   attach: true,
 });
 
@@ -23,7 +24,9 @@ export const ncpsService = new ContainerService(
     entrypoints: [
       "/bin/ncps",
       "serve",
-      "--cache-hostname=cache.bas.sh",
+      "--cache-allow-put-verb=true",
+      "--cache-allow-delete-verb=true",
+      "--cache-hostname=ncps",
       "--cache-storage-local=/storage",
       "--cache-database-url=sqlite:/storage/var/ncps/db/db.sqlite",
       "--cache-upstream-url=https://cache.nixos.org",
@@ -46,5 +49,7 @@ export const ncpsService = new ContainerService(
       "--cache-upstream-public-key=lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=",
     ],
   },
-  { dependsOn: [ncpsMigrateDbService] },
+  {
+    dependsOn: [ncpsMigrateDbService],
+  },
 );
