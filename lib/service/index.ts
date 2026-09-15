@@ -65,22 +65,16 @@ class ContainerService extends ComponentResource {
   public readonly servicePort: ContainerServiceArgs["servicePort"];
 
   private commandConnection: Input<input.remote.ConnectionArgs>;
-  private dependsOn: Resource[];
+  private dependsOn: Input<Input<Resource>[]>;
 
   constructor(name: string, args: ContainerServiceArgs, opts?: CustomResourceOptions) {
     super("bas:docker:ContainerService", name, args, opts);
 
     this.commandConnection = args.commandConnection ?? defaultConnection;
 
-    this.dependsOn = [];
-    output(opts?.dependsOn).apply((optsDependsOn) => {
-      if (!optsDependsOn) return;
-
-      if (Array.isArray(optsDependsOn)) {
-        this.dependsOn.push(...optsDependsOn);
-      } else {
-        this.dependsOn.push(optsDependsOn);
-      }
+    this.dependsOn = output(opts?.dependsOn).apply((optsDependsOn) => {
+      if (!optsDependsOn) return [];
+      return Array.isArray(optsDependsOn) ? optsDependsOn : [optsDependsOn];
     });
 
     this.image = output(
@@ -104,12 +98,12 @@ class ContainerService extends ComponentResource {
 
     this.mounts =
       args.mounts &&
-      output(args.mounts).apply((mounts) => {
+      all([args.mounts, this.dependsOn]).apply(([mounts, dependsOn]) => {
         let n = 0;
         for (const mount of mounts) {
           if (mount.type === "bind" && mount.source) {
             const dir = mount.kind === "file" ? path.dirname(mount.source) : mount.source;
-            this.dependsOn.push(this.createRemoteDir(dir, name, n));
+            dependsOn.push(this.createRemoteDir(dir, name, n));
             n++;
           }
 
