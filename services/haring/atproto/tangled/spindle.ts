@@ -46,6 +46,7 @@ const spindleMicrovmImages = new remote.Command(
 export const spindleService = new ContainerService("spindle", {
   localImage: spindleImage.digest,
   servicePort: 6555,
+  ports: [6767],
   mounts: [
     confMount("spindle/logs", "/var/log/spindle"),
     nvmeMount("spindle/app", "/app"),
@@ -65,6 +66,10 @@ export const spindleService = new ContainerService("spindle", {
     SPINDLE_MICROVM_PIPELINES_WORKFLOW_TIMEOUT: "60m",
     SPINDLE_MICROVM_PIPELINES_IMAGE_DIR: "/images",
     SPINDLE_MICROVM_PIPELINES_OVERLAY_DIR: "/overlays",
+    SPINDLE_MICROVM_PIPELINES_DEBUG_SSH_ENABLED: "false",
+    SPINDLE_MICROVM_PIPELINES_DEBUG_SSH_LISTEN_ADDR: "0.0.0.0:6767",
+    SPINDLE_MICROVM_PIPELINES_DEBUG_SSH_HOST: "spindle.bas.sh",
+    SPINDLE_MICROVM_PIPELINES_DEBUG_SSH_GRACE_PERIOD: "1h",
     SPINDLE_NIX_CACHE_READ_URLS: "http://ncps:8501,https://cache.nixos.org",
     SPINDLE_NIX_CACHE_TRUSTED_PUBLIC_KEYS:
       "cache.bas.sh:HR5UV8Png8fmmG1vCPHmNHyV+lwZPjP3Sk/BjxfGOFk=,cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=",
