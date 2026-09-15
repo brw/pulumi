@@ -67,6 +67,7 @@ export * from "./atproto/pds/pds";
 export * from "./atproto/relay";
 // export * from "./atproto/social-app";
 export * from "./atproto/tangled/knot";
+export * from "./atproto/tangled/knot2";
 export * from "./atproto/tangled/spindle";
 
 export * from "./communication/ergo";

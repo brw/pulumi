@@ -1,6 +1,21 @@
 import { Network } from "@pulumi/docker";
+import type { NetworkIpamConfig } from "@pulumi/docker/types/input";
+import type { UnwrappedArray } from "@pulumi/pulumi";
 
 import { haringDockerProvider } from "./providers";
+
+export const IPAM_CONFIGS = [
+  {
+    gateway: "2001:db8::1",
+    subnet: "2001:db8::/64",
+  },
+  {
+    auxAddress: {},
+    gateway: "172.18.0.1",
+    ipRange: "",
+    subnet: "172.18.0.0/16",
+  },
+] satisfies UnwrappedArray<NetworkIpamConfig>;
 
 export const defaultNetwork = new Network(
   "haring",
@@ -13,18 +28,7 @@ export const defaultNetwork = new Network(
       // "com.docker.network.driver.mtu": "1468",
     },
     ipv6: true,
-    ipamConfigs: [
-      {
-        gateway: "2001:db8::1",
-        subnet: "2001:db8::/64",
-      },
-      {
-        auxAddress: {},
-        gateway: "172.18.0.1",
-        ipRange: "",
-        subnet: "172.18.0.0/16",
-      },
-    ],
+    ipamConfigs: IPAM_CONFIGS,
   },
   { provider: haringDockerProvider },
 );
