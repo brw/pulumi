@@ -495,8 +495,8 @@ export const minecraftRengokuService = new ContainerService(
         "do-a-barrel-roll",
         "wthit",
         "jade",
-        "servux",
-        "polymer_patch_for_servux",
+        // "servux",
+        // "polymer_patch_for_servux",
         "inventory-management",
         "inventory-essentials",
         "crafting-tweaks",
@@ -587,6 +587,6 @@ export const minecraftRengokuService = new ContainerService(
     // stopSignal: "SIGINT",
   },
   {
-    ignoreChanges: (await mcHasOnlinePlayers("minecraft-rengoku")) ? ["*"] : [],
+    // ignoreChanges: mcHasOnlinePlayers("minecraft-rengoku") ? ["*"] : [],
   },
 );
