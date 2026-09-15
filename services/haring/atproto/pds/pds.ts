@@ -79,11 +79,7 @@ Most API routes are under /xrpc/
 `.slice(1);
 
 const CADDYFILE = `
-  :80  {
-    handle /xrpc/app.bsky.ageassurance.getState {
-      respond {"state":{"lastInitiatedAt":"2025-07-14T14:22:43.912Z","status":"assured","access":"full"},"metadata":{"accountCreatedAt":"2022-11-17T00:35:16.391Z"}} 200
-    }
-
+  :80 {
     handle / {
       respond "${PDS_MOTD}" 200
     }
@@ -93,7 +89,7 @@ const CADDYFILE = `
 export const pdsCaddyService = new ContainerService("pds-web", {
   image: "caddy",
   servicePort: 80,
-  hostRule: "Host(`pds.bas.sh`) && (Path(`/`) || Path(`/xrpc/app.bsky.ageassurance.getState`))",
+  hostRule: "Host(`pds.bas.sh`) && Path(`/`)",
   hostRulePriority: 1000,
   command: ["/bin/sh", "-c", `echo '${CADDYFILE}' | caddy run --config - --adapter caddyfile`],
   middlewares: ["cors"],

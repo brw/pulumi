@@ -62,6 +62,7 @@ export * from "./files/synclounge";
 export * from "./atproto/did-web";
 export * from "./atproto/tranquil/tranquil";
 export * from "./atproto/pegasus";
+export * from "./atproto/pds/age-assurance";
 export * from "./atproto/pds/pds";
 export * from "./atproto/relay";
 // export * from "./atproto/social-app";
