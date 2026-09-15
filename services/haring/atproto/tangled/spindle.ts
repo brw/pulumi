@@ -11,7 +11,8 @@ const spindleImage = new Image(
     tags: ["spindle:latest"],
     context: {
       // location: "https://tangled.org/tangled.org/knot-docker.git",
-      location: "https://tangled.org/bas.sh/knot-docker.git#fork",
+      // location: "https://tangled.org/bas.sh/knot-docker.git#fork",
+      location: "https://tangled.org/bas.sh/knot-docker.git#unstable",
     },
     target: "spindle",
     buildArgs: {
@@ -22,9 +23,10 @@ const spindleImage = new Image(
     buildOnPreview: false,
   },
   {
-    replacementTrigger: await getLatestTangledCommit(
-      "https://tangled.org/bas.sh/knot-docker/commits/fork",
-    ),
+    replacementTrigger: await Promise.all([
+      getLatestTangledCommit("https://tangled.org/tangled.org/core/commits/master"),
+      getLatestTangledCommit("https://tangled.org/bas.sh/knot-docker/commits/unstable"),
+    ]),
   },
 );
 
