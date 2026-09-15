@@ -21,7 +21,7 @@ const afterConfigUpdateHook = new ResourceHook("after-unbound-config-update", ()
   console.log("reloading unbound config");
   exec("docker exec unbound unbound-control reload", (error, stdout, stderr) => {
     if (error) {
-      console.error(`failed to reload unbound config: ${error}`);
+      console.error(`failed to reload unbound config: ${error.message}`);
       return;
     }
 
