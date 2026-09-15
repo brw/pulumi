@@ -14,6 +14,7 @@ export * from "./media/seerr";
 export * from "./media/autolanguages";
 export * from "./media/plexanibridge";
 export * from "./media/medialytics";
+export * from "./media/onepacerr";
 export * from "./media/autobrr";
 // export * from "./media/dashbrr";
 export * from "./media/kitana";
