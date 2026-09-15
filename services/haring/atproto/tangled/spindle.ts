@@ -1,7 +1,8 @@
 import { DnsRecord } from "@pulumi/cloudflare";
+import { remote } from "@pulumi/command";
 import { Image } from "@pulumi/docker-build";
 import { getEnv } from "~lib/env";
-import { ContainerService } from "~lib/service";
+import { ContainerService, defaultConnection } from "~lib/service";
 import { confMount, dockerSocket, nvmeMount } from "~lib/service/mounts";
 import { getLatestTangledCommit } from "~lib/util";
 
@@ -27,6 +28,18 @@ const spindleImage = new Image(
       getLatestTangledCommit("https://tangled.org/tangled.org/core/commits/master"),
       getLatestTangledCommit("https://tangled.org/bas.sh/knot-docker/commits/unstable"),
     ]),
+  },
+);
+
+const spindleMicrovmImages = new remote.Command(
+  "spindle-images",
+  {
+    create: `cd /mnt/nvme1/spindle/images && nix build git+https://tangled.org/tangled.org/core#spindle-{nixos,alpine,almalinux10}-image --print-out-paths | parallel 'set image (echo {} | grep -Po "spindle-\\K.+" | string replace -- "-image" "") && rm -rf $image && cp -rL --no-preserve=all {} $image && ln -sfT $image (string replace -- "-x86_64" "" $image)' && jaq '.memoryMiB=32768 | .vcpus="16,sockets=1,cores=8,threads=2" | .volumes.[0].sizeMiB=49152 | del(.runnerConfig.extraArgs) | .runnerConfig |= (.machine |= sub("mem-merge=on";"mem-merge=off") | .cpu = "host,-x2apic,topoext=on")' *-x86_64/spec.json -i`,
+    addPreviousOutputInEnv: false,
+    connection: defaultConnection,
+  },
+  {
+    replaceWith: [spindleImage],
   },
 );
 
