@@ -3,7 +3,7 @@ import pMemoize from "p-memoize";
 
 const PULSAR = "https://pulsar.feeds.blue";
 
-export const fetchRelays = pMemoize(async () => {
+export async function fetchRelaysUncached() {
   const res = await fetch(PULSAR);
   if (!res.ok) {
     throw Error(`Error on fetching data from Pulsar: ${res.status}`);
@@ -13,10 +13,11 @@ export const fetchRelays = pMemoize(async () => {
   const relays = root.window.document
     .querySelectorAll('#results > tbody > tr:has(i[aria-label~="Firehose"]) > td:first-child')
     .values()
-    .map((e) => `https://${e.textContent}`)
-    .filter((url) => url !== "https://demo.tiny.hose.cam")
+    .map((e) => `https://${e.textContent.trim()}`)
     .toArray()
     .toSorted();
 
   return relays;
-});
+}
+
+export const fetchRelays = pMemoize(fetchRelaysUncached);
